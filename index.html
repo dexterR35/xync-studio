@@ -392,10 +392,10 @@ const uid=()=>'o'+Math.random().toString(36).slice(2,9);
 const r2=v=>Math.round(v*100)/100, f2=v=>String(r2(v)), D2R=Math.PI/180;
 const PROV={verified:['User-verified','Measured by you, e.g. with a tape or a known reference.'],derived:['Geometry-derived','Calculated from calibrated camera geometry.'],predicted:['Model-predicted','Estimated by an AI model. Not verified.'],unknown:['Unknown','Size is a placeholder guess.']};
 const LIB=[['Person',.5,1.75,.3,'#d9825b','Adult standing, relaxed natural pose','person'],['Car',1.82,1.48,4.65,'#4f7fd9','Modern sedan, glossy paint','car'],['Tree',2,4,2,'#3c9d6d','Leafy tree, full canopy','tree'],['Chair',.55,.9,.55,'#b08a5e','Wooden dining chair','chair'],['Table',1.6,.75,.9,'#8f7a62','Solid oak dining table','table'],['Sofa',2.1,.85,.9,'#6b7fa6','Three-seat fabric sofa','sofa'],['Bench',1.8,.85,.6,'#8f7a62','Wooden park bench with iron legs','bench'],['Lamp',.4,1.6,.4,'#e0c070','Floor lamp, warm glow','lamp'],['Door',.9,2.1,.1,'#9a8f84','Interior panel door','door'],['Screen',.62,.45,.18,'#2b2d33','27-inch monitor, thin bezels','screen'],['Wall',4,2.7,.15,'#7d8088','Plain plastered wall','wall'],['Box',1,1,1,'#9b83d5','Describe the object','box']];
-const KINDS=[['box','Box'],['person','Person'],['car','Car / vehicle'],['tree','Tree / plant'],['xmas','Christmas tree'],['chair','Chair'],['sofa','Sofa / armchair'],['table','Table / desk'],['bench','Bench'],['lamp','Lamp / street lamp'],['door','Door'],['wall','Wall / backdrop'],['building','Building'],['shelf','Shelf / bookcase'],['screen','Screen / monitor'],['bottle','Bottle / vase'],['plinth','Plinth / column'],['fireplace','Fireplace'],['gifts','Gifts / stack']];
+const KINDS=[['box','Box'],['person','Person'],['seated','Person (seated)'],['car','Car / vehicle'],['tree','Tree / plant'],['xmas','Christmas tree'],['chair','Chair'],['sofa','Sofa / armchair'],['table','Table / desk'],['bench','Bench'],['lamp','Lamp / street lamp'],['door','Door'],['wall','Wall / backdrop'],['building','Building'],['shelf','Shelf / bookcase'],['screen','Screen / monitor'],['bottle','Bottle / vase'],['plinth','Plinth / column'],['fireplace','Fireplace'],['gifts','Gifts / stack']];
 const KIND_IDS=KINDS.map(k=>k[0]),SYM=new Set(['tree','xmas','plinth','bottle','lamp','table','gifts']);
 const GUESS=[[/christmas tree|xmas/,'xmas'],[/armchair|sofa|couch/,'sofa'],[/lamp|lantern|\blight\b/,'lamp'],[/\b(person|pedestrian|santa|man|woman|girl|boy|child|kid|people|guest|model|walker)\b/,'person'],[/\b(car|sedan|suv|taxi|van|truck|vehicle|bmw)\b/,'car'],[/bench/,'bench'],[/door/,'door'],[/building|facade|house/,'building'],[/wall|backdrop|fence/,'wall'],[/shelf|bookcase/,'shelf'],[/monitor|screen|\btv\b|laptop/,'screen'],[/bottle|vase|perfume|jar/,'bottle'],[/pedestal|plinth|column|pillar/,'plinth'],[/fireplace|hearth/,'fireplace'],[/present|gift/,'gifts'],[/table|desk/,'table'],[/chair|stool|seat/,'chair'],[/tree|plant|bush/,'tree']];
-const guessKind=n=>{n=String(n).toLowerCase();for(const [re,k] of GUESS)if(re.test(n))return k;return 'box'};
+const guessKind=(n,ds='')=>{n=String(n).toLowerCase();for(const [re,k] of GUESS)if(re.test(n))return k==='person'&&/\b(seated|sitting|sits)\b/i.test(String(ds))?'seated':k;return 'box'};
 const ASP=['16:9','4:3','1:1','9:16','21:9'];
 const DEF={scene:'A cosy living room on Christmas Eve, a stone fireplace burning, snow falling outside the window.',style:'Photorealistic, cinematic, warm practical lighting, soft shadows, 35 mm film look.',neg:'text, labels, watermarks, boxes, grid lines, extra people, distorted proportions.'};
 const TPL=[
@@ -403,7 +403,7 @@ const TPL=[
  {k:'street',n:'City street at dusk',cam:[[.5,1.6,3],[0,1.2,-8]],lens:28,aspect:'16:9',scene:'A rain-soaked city street at dusk, reflections on wet asphalt, light drizzle.',style:'Photorealistic street photography, moody blue hour with warm practical lights, 28 mm.',neg:DEF.neg,objs:[['Sedan','Dark blue sedan, wet glossy paint, headlights on',1.2,0,-7,1.82,1.48,4.65,90,'#4f7fd9','verified'],['Pedestrian','Woman in a long beige coat walking, holding a black umbrella',-1.6,0,-4.5,.5,1.7,.35,20,'#d9825b','unknown'],['Street lamp','Cast-iron street lamp, warm sodium light',-3.2,0,-6,.3,4.5,.3,0,'#e0c070','derived'],['Building facade','Brick apartment building, lit shop windows on the ground floor',-1,0,-13,16,9,.6,0,'#8a6a5a','predicted'],['Bench','Wooden park bench with iron legs',-3.4,0,-4,1.8,.85,.6,90,'#8f7a62','unknown'],['Plane tree','Bare plane tree, wet branches',3.8,0,-10,2.4,6,2.4,0,'#3c9d6d','unknown']]},
  {k:'product',n:'Perfume product shot',cam:[[0,1.02,-.35],[0,.97,-1.5]],lens:85,aspect:'1:1',scene:'A luxury perfume bottle on a white plinth in a minimal studio.',style:'High-end product photography, soft diffused light, crisp glass reflections, 85 mm.',neg:'text, logos, watermarks, fingerprints, dust, boxes, grid lines.',objs:[['Pedestal','Matte white cylindrical plinth',0,0,-1.5,.5,.9,.5,0,'#c9c9cf','verified'],['Perfume bottle','Faceted glass perfume bottle, gold cap, amber liquid',0,.9,-1.5,.07,.14,.05,15,'#d4a94a','verified'],['Backdrop','Seamless warm grey paper backdrop',0,0,-2.6,3,2.4,.05,0,'#7d8088','derived'],['Pampas vase','Dried pampas grass in a small ceramic vase',-.45,0,-1.9,.25,1.1,.25,0,'#b08a5e','unknown']]},
  {k:'office',n:'Home office portrait',cam:[[3.1,1.5,.4],[-.2,.85,-3.5]],lens:50,aspect:'16:9',scene:'A cosy home office in the afternoon, a man working at his desk.',style:'Editorial lifestyle photography, natural window light, 50 mm, shallow depth of field.',neg:DEF.neg,objs:[['Desk','Walnut writing desk',0,0,-3,1.4,.75,.7,0,'#8f7a62','verified'],['Person','Young man in a navy sweater, seated, typing, looking at the screen',0,0,-3.7,.55,1.3,.6,0,'#d9825b','unknown'],['Monitor','27-inch monitor, thin bezels, facing the man',0,.75,-3.05,.62,.45,.18,0,'#2b2d33','verified'],['Desk lamp','Brass desk lamp, warm glow',-.5,.75,-3.15,.2,.45,.2,0,'#e0c070','unknown'],['Bookshelf','Tall oak bookshelf full of books',-1.6,0,-4.6,1.2,2,.35,0,'#a98b69','unknown'],['Window wall','Wall with a large window, soft daylight',.8,0,-5,4,2.7,.15,0,'#7d8088','unknown']]}];
-const mkObjs=a=>a.map(([name,desc,x,y,z,w,h,d,r,c,prov])=>({id:uid(),name,desc,kind:guessKind(name),x,y,z,w,h,d,r,c,prov,vis:true,lock:false}));
+const mkObjs=a=>a.map(([name,desc,x,y,z,w,h,d,r,c,prov])=>({id:uid(),name,desc,kind:guessKind(name,desc),x,y,z,w,h,d,r,c,prov,vis:true,lock:false}));
 const sample=()=>mkObjs(TPL[0].objs);
 
 const S={objects:sample(),sel:null,ws:'image',layer:'comp',view:'shot',tool:'translate',snap:true,aspect:'16:9',lens:35,xyz:false,grid:1,ext:30,guide:'thirds',showGrid:true,dims:true,floor:true,front:true,...DEF,keys:[],dur:8,t:0,playing:false};
@@ -440,11 +440,21 @@ const Cy=(rx,y0,y1,rz,x=0,z=0,seg=8,rt=1)=>{const g=new THREE.CylinderGeometry(r
 const Wh=(x,y,z,t,ry,rz)=>{const g=new THREE.CylinderGeometry(1,1,1,10);g.rotateZ(Math.PI/2);g.scale(t,ry,rz);g.translate(x,y,z);return g};
 const Ic=(x,y,z,sx,sy,sz)=>{const g=new THREE.IcosahedronGeometry(.5,0);g.scale(sx,sy,sz);g.translate(x,y,z);return g};
 const Co=(y0,y1,r,seg=7)=>{const g=new THREE.ConeGeometry(r,y1-y0,seg);g.translate(0,(y0+y1)/2,0);return g};
+const Pm=(w,h,d)=>(x0,x1,y0,y1,z0,z1)=>Bx(x0/w,x1/w,y0/h,y1/h,z0/d,z1/d);
+function head(b,w,h,d,hc,rh,zc){return[[Ic(0,hc/h,zc/d,rh*1.8/w,rh*2.3/h,rh*2/d),0],[b(-rh*.75,rh*.75,hc+rh*.05,hc+rh*.3,zc+rh*.55,Math.min(d/2,zc+rh*1.02)),1],[b(-rh*.14,rh*.14,hc-rh*.3,hc+rh*.05,zc+rh*.7,Math.min(d/2,zc+rh*1.2)),1]]}
 const legs=(y1,t=.08,zi=.45)=>[[-.5,-.5+t],[.5-t,.5]].flatMap(([x0,x1])=>[[-zi,-zi+t],[zi-t,zi]].map(([z0,z1])=>[Bx(x0,x1,0,y1,z0,z1),1]));
 const SHAPE={
  box:()=>[[Bx(-.5,.5,0,1,-.5,.5),0],[Bx(-.28,.28,.36,.64,.5,.515),1]],
- person:()=>[[Bx(-.42,-.05,0,.47,-.35,.3),0],[Bx(.05,.42,0,.47,-.35,.3),0],[Bx(-.42,-.05,0,.04,-.3,.5),1],[Bx(.05,.42,0,.04,-.3,.5),1],[Bx(-.36,.36,.46,.82,-.45,.45),0],[Bx(-.5,-.38,.5,.82,-.3,.3),0],[Bx(.38,.5,.5,.82,-.3,.3),0],[Bx(-.1,.1,.81,.84,-.2,.2),0],[Ic(0,.893,0,.46,.14,.8),0],[Bx(-.24,.24,.888,.906,.24,.43),1],[Bx(-.05,.05,.86,.888,.3,.5),1]],
- car:()=>[[Bx(-.5,.5,.14,.5,-.5,.5),0],[Bx(-.44,.44,.5,.92,-.3,.2),0],[Bx(-.41,.41,.54,.88,.2,.235),1],[Bx(-.41,.41,.54,.88,-.335,-.3),1],[Bx(-.455,-.44,.55,.87,-.27,.17),1],[Bx(.44,.455,.55,.87,-.27,.17),1],...[[-.44,.32],[.44,.32],[-.44,-.32],[.44,-.32]].map(([x,z])=>[Wh(x,.2,z,.13,.2,.07),1]),[Bx(-.42,-.24,.36,.44,.49,.51),2],[Bx(.24,.42,.36,.44,.49,.51),2],[Bx(-.42,-.26,.36,.44,-.51,-.49),3],[Bx(.26,.42,.36,.44,-.51,-.49),3]],
+ person:(w,h,d)=>{const b=Pm(w,h,d),sh=Math.min(w,h*.26),tw=sh*.66,td=Math.min(d,h*.13),rh=Math.min(h*.066,sh*.5,d*.5),hc=h-rh*1.15,fz=Math.min(d/2,td/2+h*.07),lw=tw*.44;
+  return[[b(-tw/2,-tw/2+lw,0,h*.47,-td*.4,td*.4),0],[b(tw/2-lw,tw/2,0,h*.47,-td*.4,td*.4),0],[b(-tw/2,-tw/2+lw,0,h*.03,-td*.4,fz),1],[b(tw/2-lw,tw/2,0,h*.03,-td*.4,fz),1],
+  [b(-tw/2,tw/2,h*.46,h*.82,-td/2,td/2),0],[b(-sh/2,-tw/2,h*.5,h*.81,-td*.35,td*.35),0],[b(tw/2,sh/2,h*.5,h*.81,-td*.35,td*.35),0],[b(-rh*.4,rh*.4,h*.81,hc-rh*.9,-rh*.4,rh*.4),0],
+  ...head(b,w,h,d,hc,rh,0)]},
+ seated:(w,h,d)=>{const b=Pm(w,h,d),sh=Math.min(w,h*.36),tw=sh*.66,td=Math.min(d*.45,h*.18),rh=Math.min(h*.09,sh*.5,d*.4),hc=h-rh*1.15,sy=h*.36,z0=-d/2,zt=z0+td,lw=tw*.44,fz=d/2,sz=Math.max(zt,fz-h*.09),tt=h*.09,top=hc-rh*1.3,ay=top-h*.3,fa=Math.min(fz,zt+h*.25);
+  return[[b(-tw/2,-tw/2+lw,0,sy-tt,sz,fz-h*.015),0],[b(tw/2-lw,tw/2,0,sy-tt,sz,fz-h*.015),0],[b(-tw/2,-tw/2+lw,0,h*.03,sz,fz),1],[b(tw/2-lw,tw/2,0,h*.03,sz,fz),1],
+  [b(-tw/2,-tw/2+lw,sy-tt,sy,z0+td*.3,fz-h*.015),0],[b(tw/2-lw,tw/2,sy-tt,sy,z0+td*.3,fz-h*.015),0],[b(-tw/2,tw/2,sy-tt*.5,top,z0,zt),0],
+  [b(-sh/2,-tw/2,ay,top-h*.01,z0+td*.2,zt),0],[b(tw/2,sh/2,ay,top-h*.01,z0+td*.2,zt),0],[b(-sh/2,-tw/2,ay,ay+h*.06,zt-h*.01,fa),0],[b(tw/2,sh/2,ay,ay+h*.06,zt-h*.01,fa),0],
+  [b(-rh*.4,rh*.4,top,hc-rh*.9,z0+td/2-rh*.4,z0+td/2+rh*.4),0],...head(b,w,h,d,hc,rh,z0+td/2)]},
+ car:(w=1.82,h=1.48,d=4.65)=>[[Bx(-.5,.5,.14,.5,-.5,.5),0],[Bx(-.44,.44,.5,.92,-.3,.2),0],[Bx(-.41,.41,.54,.88,.2,.235),1],[Bx(-.41,.41,.54,.88,-.335,-.3),1],[Bx(-.455,-.44,.55,.87,-.27,.17),1],[Bx(.44,.455,.55,.87,-.27,.17),1],...(()=>{const r=Math.min(h*.2,d*.085,.45),wz=(d/2-Math.max(r*1.3,d*.17))/d;return[[-.44,wz],[.44,wz],[-.44,-wz],[.44,-wz]].map(([x,z])=>[Wh(x,r/h,z,.13,r/h,r/d),1])})(),[Bx(-.42,-.24,.36,.44,.49,.51),2],[Bx(.24,.42,.36,.44,.49,.51),2],[Bx(-.42,-.26,.36,.44,-.51,-.49),3],[Bx(.26,.42,.36,.44,-.51,-.49),3]],
  tree:()=>[[Cy(.07,0,.4,.07),1],[Ic(0,.64,0,1,.72,1),0]],
  xmas:()=>[[Cy(.07,0,.1,.07),1],[Co(.07,.47,.5),0],[Co(.35,.72,.4),0],[Co(.6,.93,.28),0],[Ic(0,.955,0,.12,.08,.12),2]],
  chair:()=>[[Bx(-.5,.5,.45,.52,-.45,.45),0],...legs(.45),[Bx(-.5,.5,.52,1,-.5,-.4),0]],
@@ -462,12 +472,13 @@ const SHAPE={
  fireplace:()=>[[Bx(-.5,.5,0,.82,-.5,.4),0],[Bx(-.5,.5,.82,.9,-.5,.5),1],[Bx(-.3,.3,.9,1,-.5,.1),0],[Bx(-.28,.28,.08,.5,.4,.42),1],[Bx(-.2,.2,.08,.16,.3,.425),2]],
  gifts:()=>[[Bx(-.5,.08,0,.55,-.5,.3),0],[Bx(.12,.5,0,.42,-.3,.5),0],[Bx(-.32,.02,.55,1,-.3,.1),0],[Bx(-.24,-.18,0,.56,-.5,.3),1],[Bx(.28,.34,0,.43,-.3,.5),1]]};
 const GC={};const parts=k=>GC[k]??=(SHAPE[k]||SHAPE.box)();
+const DIMK=new Set(['person','seated','car']),shapeKey=o=>DIMK.has(o.kind)?`${o.kind}|${o.w}|${o.h}|${o.d}`:o.kind;
 const arrowG=new THREE.ShapeGeometry(new THREE.Shape([new THREE.Vector2(0,.5),new THREE.Vector2(-.42,-.3),new THREE.Vector2(0,-.1),new THREE.Vector2(.42,-.3)]));arrowG.rotateX(Math.PI/2);
 const arrowM=new THREE.MeshBasicMaterial({color:0xa78bfa,transparent:true,opacity:.9,side:THREE.DoubleSide,depthWrite:false,toneMapped:false});
 function facingOf(o,cam,t){const fwd=t.clone().sub(cam.position).setY(0);if(fwd.lengthSq()<1e-9)fwd.set(0,0,-1);fwd.normalize();const fx=Math.sin(o.r*D2R),fz=Math.cos(o.r*D2R),toward=-(fx*fwd.x+fz*fwd.z),side=fx*-fwd.z+fz*fwd.x,a=Math.atan2(side,toward)/D2R,A=Math.abs(a),dir=side>0?'screen-right':'screen-left';
  return{label:A<25?'facing the camera':A<65?`three-quarter view, facing ${dir}`:A<115?`in profile, facing ${dir}`:A<155?`turned away toward ${dir}`:'facing away from the camera',angleDeg:Math.round(a)}}
 function placeArrow(m,o){const s=Math.min(.45,Math.max(.15,Math.min(o.w,o.d)*.6)),off=o.d/2+s*.55,r=o.r*D2R;m.fa.position.set(o.x+Math.sin(r)*off,o.y+.015,o.z+Math.cos(r)*off);m.fa.rotation.set(0,r,0);m.fa.scale.setScalar(s);m.fa.visible=o.vis&&S.layer==='comp'&&S.front&&!SYM.has(o.kind)}
-function buildParts(m,kind){for(const p of m.parts)m.mesh.remove(p);m.parts=parts(kind).map(([g,mi])=>{const p=new THREE.Mesh(g,m.mats[mi]);p.userData.mi=mi;p.castShadow=true;p.receiveShadow=true;m.mesh.add(p);return p});m.kind=kind}
+function buildParts(m,o){for(const p of m.parts){m.mesh.remove(p);if(m.own)p.geometry.dispose()}m.own=DIMK.has(o.kind);m.parts=(m.own?SHAPE[o.kind](o.w,o.h,o.d):parts(o.kind)).map(([g,mi])=>{const p=new THREE.Mesh(g,m.mats[mi]);p.userData.mi=mi;p.castShadow=true;p.receiveShadow=true;m.mesh.add(p);return p});m.kind=shapeKey(o)}
 const meshes=new Map();
 const dimG=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0xa78bfa,depthTest:false,transparent:true}));dimG.renderOrder=999;dimG.rotation.order='YXZ';scene.add(dimG);
 let dimPts=[],dimEls=[];
@@ -495,7 +506,7 @@ cv.addEventListener('pointerup',e=>{if(!down)return;const mv=Math.hypot(e.client
 const controls=new OrbitControls(shotCam,cv);controls.enableDamping=true;controls.dampingFactor=.12;controls.maxPolarAngle=Math.PI*.495;
 const tc=new TransformControls(viewCam,cv);tc.setSize(.85);scene.add(tc);
 tc.addEventListener('mouseDown',()=>tcHit=true);
-tc.addEventListener('dragging-changed',e=>{controls.enabled=!e.value;if(!e.value)commit()});
+tc.addEventListener('dragging-changed',e=>{controls.enabled=!e.value;if(!e.value){commit();syncMeshes()}});
 tc.addEventListener('objectChange',()=>{const o=sel(),m=tc.object;if(!o||!m)return;o.x=r2(m.position.x);o.y=r2(S.floor?Math.max(0,m.position.y):Math.max(-50,m.position.y));m.position.y=o.y;o.z=r2(m.position.z);o.r=Math.round(m.rotation.y/D2R);o.w=r2(Math.max(.05,m.scale.x));o.h=r2(Math.max(.05,m.scale.y));o.d=r2(Math.max(.05,m.scale.z));m.scale.set(o.w,o.h,o.d);placeArrow(meshes.get(o.id),o);updateDims();fillInsp();dirty()});
 
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
@@ -508,7 +519,7 @@ function syncMeshes(){
  for(const o of S.objects){
   let m=meshes.get(o.id);
   if(!m){const mats=[new THREE.MeshStandardMaterial({roughness:.6,metalness:.05,flatShading:true}),new THREE.MeshStandardMaterial({roughness:.7,metalness:.1,flatShading:true}),new THREE.MeshStandardMaterial({color:0xfff1c9,emissive:0xffc66b,emissiveIntensity:1.2}),new THREE.MeshStandardMaterial({color:0xff5a4f,emissive:0xc0221b,emissiveIntensity:1})],basic=new THREE.MeshBasicMaterial({toneMapped:false}),mesh=new THREE.Group(),edge=new THREE.LineSegments(edgeG,new THREE.LineBasicMaterial({transparent:true})),fa=new THREE.Mesh(arrowG,arrowM);mesh.rotation.order='YXZ';mesh.userData.id=o.id;mesh.add(edge);scene.add(mesh);scene.add(fa);m={mesh,edge,mats,basic,fa,parts:[],kind:null};meshes.set(o.id,m)}
-  if(m.kind!==o.kind)buildParts(m,o.kind);
+  if(m.kind!==shapeKey(o))buildParts(m,o);
   m.mesh.position.set(o.x,o.y,o.z);m.mesh.rotation.set(0,o.r*D2R,0);m.mesh.scale.set(o.w,o.h,o.d);
   m.mats[0].color.set(o.c);m.mats[1].color.set(o.c).multiplyScalar(.42);m.basic.color.set(o.c);m.mesh.visible=o.vis;placeArrow(m,o);
   const on=o.id===S.sel;m.edge.material.color.set(on?0xc4b5fd:0xffffff);m.edge.material.opacity=on?.95:.13;
@@ -676,7 +687,7 @@ $('#cpP').onclick=()=>copy(buildPrompt(),'Prompt');$('#cpJ').onclick=()=>copy(JS
 function camState(){return{position:shotCam.position.toArray().map(r2),target:curShotT().toArray().map(r2),lensMm:S.lens,aspect:S.aspect}}
 function project(){return{schemaVersion:1,app:'xync-studio',name:$('#proj').value,units:'m',workspace:S.ws,camera:camState(),prompt:{scene:S.scene,style:S.style,negative:S.neg},view:{gridM:S.grid,floorM:S.ext,guide:S.guide,showGrid:S.showGrid,dims:S.dims,keepOnFloor:S.floor,frontArrows:S.front},objects:S.objects,timeline:{durationS:S.dur,keys:S.keys}}}
 const okNum=v=>Number.isFinite(v)&&Math.abs(v)<=1e5;
-function cleanObj(o){if(!o||typeof o.name!=='string'||!['x','y','z','w','h','d','r'].every(k=>okNum(o[k]))||!['w','h','d'].every(k=>o[k]>0))return null;return{id:typeof o.id==='string'?o.id.slice(0,40):uid(),name:o.name.slice(0,120),desc:typeof o.desc==='string'?o.desc.slice(0,2000):'',kind:KIND_IDS.includes(o.kind)?o.kind:guessKind(o.name),x:o.x,y:o.y,z:o.z,w:o.w,h:o.h,d:o.d,r:o.r,c:/^#[0-9a-f]{6}$/i.test(o.c)?o.c:'#9b83d5',prov:PROV[o.prov]?o.prov:'unknown',vis:o.vis!==false,lock:!!o.lock}}
+function cleanObj(o){if(!o||typeof o.name!=='string'||!['x','y','z','w','h','d','r'].every(k=>okNum(o[k]))||!['w','h','d'].every(k=>o[k]>0))return null;return{id:typeof o.id==='string'?o.id.slice(0,40):uid(),name:o.name.slice(0,120),desc:typeof o.desc==='string'?o.desc.slice(0,2000):'',kind:KIND_IDS.includes(o.kind)?o.kind:guessKind(o.name,o.desc),x:o.x,y:o.y,z:o.z,w:o.w,h:o.h,d:o.d,r:o.r,c:/^#[0-9a-f]{6}$/i.test(o.c)?o.c:'#9b83d5',prov:PROV[o.prov]?o.prov:'unknown',vis:o.vis!==false,lock:!!o.lock}}
 function loadProject(v,quiet){
  const objs=Array.isArray(v?.objects)?v.objects.slice(0,500).map(cleanObj).filter(Boolean):[];if(!objs.length)throw Error('no valid objects');
  S.objects=objs;S.sel=null;$('#proj').value=typeof v.name==='string'?v.name.slice(0,80):'Untitled scene';

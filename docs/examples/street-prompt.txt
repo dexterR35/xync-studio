@@ -1,0 +1,23 @@
+Create an image. Photorealistic street photography, moody blue hour with warm practical lights, 28 mm.
+Scene: A rain-soaked city street at dusk, reflections on wet asphalt, light drizzle.
+
+Follow the attached spatial reference exactly. Replace every numbered proxy box with the object described, keeping the camera, framing, relative depth and real-world proportions. Do not render the boxes, numbers, labels or grid.
+
+Camera: 28 mm lens, 16:9 frame, eye height 1.6 m, tilted 2° down, 11.02 m from the point of interest, 65° horizontal field of view.
+
+Objects, nearest first:
+2. Pedestrian: Woman in a long beige coat walking, holding a black umbrella. left of frame, foreground, facing the camera, 7.82 m from camera. Size 0.5 × 1.7 × 0.35 m, turned 20°.
+5. Bench: Wooden park bench with iron legs. left of frame, foreground, in profile, facing screen-right, 8.1 m from camera. Size 1.8 × 0.85 × 0.6 m, turned 90°.
+3. Street lamp: Cast-iron street lamp, warm sodium light. left of frame, foreground, 9.75 m from camera. Size 0.3 × 4.5 × 0.3 m.
+1. Sedan: Dark blue sedan, wet glossy paint, headlights on. centre of frame, foreground, in profile, facing screen-right, 10.06 m from camera. Size 1.82 × 1.48 × 4.65 m, turned 90° (measured).
+6. Plane tree: Bare plane tree, wet branches. right of frame, midground, 13.49 m from camera. Size 2.4 × 6 × 2.4 m.
+4. Building facade: Brick apartment building, lit shop windows on the ground floor. upper centre of frame, background, facing the camera, 16.33 m from camera. Size 16 × 9 × 0.6 m.
+
+Spatial relationships:
+Pedestrian is to the right of Bench, 1.21 m gap between them.
+Street lamp is behind Bench, 0.95 m gap between them.
+Sedan is to the right of Pedestrian, 1.34 m gap between them.
+Plane tree is behind Sedan, 0.89 m gap between them.
+Building facade is to the left of Plane tree, 1.5 m gap between them.
+
+Avoid: text, labels, watermarks, boxes, grid lines, extra people, distorted proportions.

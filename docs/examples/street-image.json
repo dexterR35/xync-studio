@@ -1,0 +1,803 @@
+{
+  "schemaVersion": 1,
+  "kind": "xync.image-reference",
+  "generatedAt": "2026-12-04T02:21:18.662Z",
+  "project": "City street at dusk",
+  "image": {
+    "width": 1600,
+    "height": 900,
+    "aspect": "16:9",
+    "pixelOrigin": "top-left, x right, y down",
+    "files": {
+      "board": "city-street-at-dusk-board.png",
+      "depth": "city-street-at-dusk-depth.png",
+      "semantic": "city-street-at-dusk-semantic.png"
+    }
+  },
+  "units": {
+    "length": "m",
+    "angle": "deg",
+    "area": "m2",
+    "volume": "m3"
+  },
+  "coordinateSystem": {
+    "world": "right-handed; X right, Y up, Z toward the default camera; object position is the centre of its base",
+    "camera": "X right, Y up, looking along -Z; depthM is distance along the view axis"
+  },
+  "camera": {
+    "position": [
+      0.5,
+      1.6,
+      3
+    ],
+    "aimPoint": [
+      0,
+      1.2,
+      -8
+    ],
+    "lensMm": 28,
+    "sensor": {
+      "gaugeMm": 36,
+      "side": "width"
+    },
+    "fovDeg": {
+      "horizontal": 65.47,
+      "vertical": 39.76
+    },
+    "eyeHeightM": 1.6,
+    "tiltDeg": -2,
+    "headingDeg": -3,
+    "distanceToAimM": 11.02,
+    "clipM": {
+      "near": 0.05,
+      "far": 80
+    },
+    "intrinsics": {
+      "fx": 1244.44,
+      "fy": 1244.44,
+      "cx": 800,
+      "cy": 450,
+      "K": [
+        [
+          1244.44,
+          0,
+          800
+        ],
+        [
+          0,
+          1244.44,
+          450
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    "worldToCameraColumnMajor": [
+      0.999,
+      -0.0016,
+      0.0454,
+      0,
+      0,
+      0.9993,
+      0.0363,
+      0,
+      -0.0454,
+      -0.0363,
+      0.9983,
+      0,
+      -0.3633,
+      -1.4893,
+      -3.0757,
+      1
+    ]
+  },
+  "composition": {
+    "guide": "thirds",
+    "gridM": 1
+  },
+  "depthMap": {
+    "encoding": "8-bit grayscale, white = near, black = far",
+    "nearM": 5.88,
+    "farM": 18.76,
+    "gamma": 1.15,
+    "decode": "depthM = near + (far - near) * (1 - (v / 255) ^ (1 / 1.15))"
+  },
+  "semanticMap": {
+    "background": "#000000",
+    "floor": "#3a3a3a",
+    "classes": [
+      {
+        "index": 2,
+        "id": "o1j2cv8x",
+        "name": "Pedestrian",
+        "color": "#d9825b"
+      },
+      {
+        "index": 5,
+        "id": "ogx8cr3a",
+        "name": "Bench",
+        "color": "#8f7a62"
+      },
+      {
+        "index": 3,
+        "id": "oplc05l3",
+        "name": "Street lamp",
+        "color": "#e0c070"
+      },
+      {
+        "index": 1,
+        "id": "o9z58ct0",
+        "name": "Sedan",
+        "color": "#4f7fd9"
+      },
+      {
+        "index": 6,
+        "id": "oijr3ujp",
+        "name": "Plane tree",
+        "color": "#3c9d6d"
+      },
+      {
+        "index": 4,
+        "id": "o99tcp76",
+        "name": "Building facade",
+        "color": "#8a6a5a"
+      }
+    ]
+  },
+  "prompt": {
+    "scene": "A rain-soaked city street at dusk, reflections on wet asphalt, light drizzle.",
+    "style": "Photorealistic street photography, moody blue hour with warm practical lights, 28 mm.",
+    "avoid": "text, labels, watermarks, boxes, grid lines, extra people, distorted proportions.",
+    "full": "Create an image. Photorealistic street photography, moody blue hour with warm practical lights, 28 mm.\nScene: A rain-soaked city street at dusk, reflections on wet asphalt, light drizzle.\n\nFollow the attached spatial reference exactly. Replace every numbered proxy box with the object described, keeping the camera, framing, relative depth and real-world proportions. Do not render the boxes, numbers, labels or grid.\n\nCamera: 28 mm lens, 16:9 frame, eye height 1.6 m, tilted 2° down, 11.02 m from the point of interest, 65° horizontal field of view.\n\nObjects, nearest first:\n2. Pedestrian: Woman in a long beige coat walking, holding a black umbrella. left of frame, foreground, facing the camera, 7.82 m from camera. Size 0.5 × 1.7 × 0.35 m, turned 20°.\n5. Bench: Wooden park bench with iron legs. left of frame, foreground, in profile, facing screen-right, 8.1 m from camera. Size 1.8 × 0.85 × 0.6 m, turned 90°.\n3. Street lamp: Cast-iron street lamp, warm sodium light. left of frame, foreground, 9.75 m from camera. Size 0.3 × 4.5 × 0.3 m.\n1. Sedan: Dark blue sedan, wet glossy paint, headlights on. centre of frame, foreground, in profile, facing screen-right, 10.06 m from camera. Size 1.82 × 1.48 × 4.65 m, turned 90° (measured).\n6. Plane tree: Bare plane tree, wet branches. right of frame, midground, 13.49 m from camera. Size 2.4 × 6 × 2.4 m.\n4. Building facade: Brick apartment building, lit shop windows on the ground floor. upper centre of frame, background, facing the camera, 16.33 m from camera. Size 16 × 9 × 0.6 m.\n\nSpatial relationships:\nPedestrian is to the right of Bench, 1.21 m gap between them.\nStreet lamp is behind Bench, 0.95 m gap between them.\nSedan is to the right of Pedestrian, 1.34 m gap between them.\nPlane tree is behind Sedan, 0.89 m gap between them.\nBuilding facade is to the left of Plane tree, 1.5 m gap between them.\n\nAvoid: text, labels, watermarks, boxes, grid lines, extra people, distorted proportions."
+  },
+  "objects": [
+    {
+      "index": 2,
+      "id": "o1j2cv8x",
+      "name": "Pedestrian",
+      "description": "Woman in a long beige coat walking, holding a black umbrella",
+      "shape": "person",
+      "facing": {
+        "label": "facing the camera",
+        "angleDeg": 17
+      },
+      "color": "#d9825b",
+      "provenance": "unknown",
+      "measured": false,
+      "world": {
+        "base": [
+          -1.6,
+          0,
+          -4.5
+        ],
+        "centre": [
+          -1.6,
+          0.85,
+          -4.5
+        ],
+        "sizeM": {
+          "width": 0.5,
+          "height": 1.7,
+          "depth": 0.35
+        },
+        "yawDeg": 20,
+        "topM": 1.7,
+        "footprintM2": 0.18,
+        "volumeM3": 0.3,
+        "footprintCorners": [
+          [
+            -1.89,
+            -4.58
+          ],
+          [
+            -1.42,
+            -4.75
+          ],
+          [
+            -1.31,
+            -4.42
+          ],
+          [
+            -1.78,
+            -4.25
+          ]
+        ]
+      },
+      "camera": {
+        "centre": [
+          -1.76,
+          -0.47,
+          -7.61
+        ],
+        "depthM": 7.61,
+        "distanceM": 7.82
+      },
+      "image": {
+        "inFrame": true,
+        "bbox": [
+          468,
+          388,
+          558,
+          674
+        ],
+        "bboxClipped": [
+          468,
+          388,
+          558,
+          674
+        ],
+        "centre": [
+          513,
+          528
+        ],
+        "coveragePct": 1.8,
+        "cutByFrame": false,
+        "region": "left",
+        "depthBand": "foreground"
+      },
+      "relations": [
+        {
+          "a": "o1j2cv8x",
+          "b": "ogx8cr3a",
+          "relation": "to the right of",
+          "centreDistanceM": 1.87,
+          "gapM": 1.21
+        },
+        {
+          "a": "o9z58ct0",
+          "b": "o1j2cv8x",
+          "relation": "to the right of",
+          "centreDistanceM": 3.75,
+          "gapM": 1.34
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "id": "ogx8cr3a",
+      "name": "Bench",
+      "description": "Wooden park bench with iron legs",
+      "shape": "bench",
+      "facing": {
+        "label": "in profile, facing screen-right",
+        "angleDeg": 87
+      },
+      "color": "#8f7a62",
+      "provenance": "unknown",
+      "measured": false,
+      "world": {
+        "base": [
+          -3.4,
+          0,
+          -4
+        ],
+        "centre": [
+          -3.4,
+          0.43,
+          -4
+        ],
+        "sizeM": {
+          "width": 1.8,
+          "height": 0.85,
+          "depth": 0.6
+        },
+        "yawDeg": 90,
+        "topM": 0.85,
+        "footprintM2": 1.08,
+        "volumeM3": 0.92,
+        "footprintCorners": [
+          [
+            -3.7,
+            -3.1
+          ],
+          [
+            -3.7,
+            -4.9
+          ],
+          [
+            -3.1,
+            -4.9
+          ],
+          [
+            -3.1,
+            -3.1
+          ]
+        ]
+      },
+      "camera": {
+        "centre": [
+          -3.58,
+          -0.91,
+          -7.21
+        ],
+        "depthM": 7.21,
+        "distanceM": 8.1
+      },
+      "image": {
+        "inFrame": true,
+        "bbox": [
+          27,
+          520,
+          303,
+          720
+        ],
+        "bboxClipped": [
+          27,
+          520,
+          303,
+          720
+        ],
+        "centre": [
+          182,
+          608
+        ],
+        "coveragePct": 3.85,
+        "cutByFrame": false,
+        "region": "left",
+        "depthBand": "foreground"
+      },
+      "relations": [
+        {
+          "a": "o1j2cv8x",
+          "b": "ogx8cr3a",
+          "relation": "to the right of",
+          "centreDistanceM": 1.87,
+          "gapM": 1.21
+        },
+        {
+          "a": "oplc05l3",
+          "b": "ogx8cr3a",
+          "relation": "behind",
+          "centreDistanceM": 2.01,
+          "gapM": 0.95
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "id": "oplc05l3",
+      "name": "Street lamp",
+      "description": "Cast-iron street lamp, warm sodium light",
+      "shape": "lamp",
+      "facing": null,
+      "color": "#e0c070",
+      "provenance": "derived",
+      "measured": false,
+      "world": {
+        "base": [
+          -3.2,
+          0,
+          -6
+        ],
+        "centre": [
+          -3.2,
+          2.25,
+          -6
+        ],
+        "sizeM": {
+          "width": 0.3,
+          "height": 4.5,
+          "depth": 0.3
+        },
+        "yawDeg": 0,
+        "topM": 4.5,
+        "footprintM2": 0.09,
+        "volumeM3": 0.41,
+        "footprintCorners": [
+          [
+            -3.35,
+            -6.15
+          ],
+          [
+            -3.05,
+            -6.15
+          ],
+          [
+            -3.05,
+            -5.85
+          ],
+          [
+            -3.35,
+            -5.85
+          ]
+        ]
+      },
+      "camera": {
+        "centre": [
+          -3.29,
+          0.98,
+          -9.13
+        ],
+        "depthM": 9.13,
+        "distanceM": 9.75
+      },
+      "image": {
+        "inFrame": true,
+        "bbox": [
+          319,
+          -1,
+          383,
+          625
+        ],
+        "bboxClipped": [
+          319,
+          0,
+          383,
+          625
+        ],
+        "centre": [
+          352,
+          316
+        ],
+        "coveragePct": 2.81,
+        "cutByFrame": true,
+        "region": "left",
+        "depthBand": "foreground"
+      },
+      "relations": [
+        {
+          "a": "oplc05l3",
+          "b": "ogx8cr3a",
+          "relation": "behind",
+          "centreDistanceM": 2.01,
+          "gapM": 0.95
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "id": "o9z58ct0",
+      "name": "Sedan",
+      "description": "Dark blue sedan, wet glossy paint, headlights on",
+      "shape": "car",
+      "facing": {
+        "label": "in profile, facing screen-right",
+        "angleDeg": 87
+      },
+      "color": "#4f7fd9",
+      "provenance": "verified",
+      "measured": true,
+      "world": {
+        "base": [
+          1.2,
+          0,
+          -7
+        ],
+        "centre": [
+          1.2,
+          0.74,
+          -7
+        ],
+        "sizeM": {
+          "width": 1.82,
+          "height": 1.48,
+          "depth": 4.65
+        },
+        "yawDeg": 90,
+        "topM": 1.48,
+        "footprintM2": 8.46,
+        "volumeM3": 12.53,
+        "footprintCorners": [
+          [
+            -1.13,
+            -6.09
+          ],
+          [
+            -1.13,
+            -7.91
+          ],
+          [
+            3.53,
+            -7.91
+          ],
+          [
+            3.53,
+            -6.09
+          ]
+        ]
+      },
+      "camera": {
+        "centre": [
+          1.15,
+          -0.5,
+          -9.98
+        ],
+        "depthM": 9.98,
+        "distanceM": 10.06
+      },
+      "image": {
+        "inFrame": true,
+        "bbox": [
+          635,
+          418,
+          1278,
+          626
+        ],
+        "bboxClipped": [
+          635,
+          418,
+          1278,
+          626
+        ],
+        "centre": [
+          944,
+          512
+        ],
+        "coveragePct": 9.28,
+        "cutByFrame": false,
+        "region": "centre",
+        "depthBand": "foreground"
+      },
+      "relations": [
+        {
+          "a": "o9z58ct0",
+          "b": "o1j2cv8x",
+          "relation": "to the right of",
+          "centreDistanceM": 3.75,
+          "gapM": 1.34
+        },
+        {
+          "a": "oijr3ujp",
+          "b": "o9z58ct0",
+          "relation": "behind",
+          "centreDistanceM": 3.97,
+          "gapM": 0.89
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "id": "oijr3ujp",
+      "name": "Plane tree",
+      "description": "Bare plane tree, wet branches",
+      "shape": "tree",
+      "facing": null,
+      "color": "#3c9d6d",
+      "provenance": "unknown",
+      "measured": false,
+      "world": {
+        "base": [
+          3.8,
+          0,
+          -10
+        ],
+        "centre": [
+          3.8,
+          3,
+          -10
+        ],
+        "sizeM": {
+          "width": 2.4,
+          "height": 6,
+          "depth": 2.4
+        },
+        "yawDeg": 0,
+        "topM": 6,
+        "footprintM2": 5.76,
+        "volumeM3": 34.56,
+        "footprintCorners": [
+          [
+            2.6,
+            -11.2
+          ],
+          [
+            5,
+            -11.2
+          ],
+          [
+            5,
+            -8.8
+          ],
+          [
+            2.6,
+            -8.8
+          ]
+        ]
+      },
+      "camera": {
+        "centre": [
+          3.89,
+          1.87,
+          -12.78
+        ],
+        "depthM": 12.78,
+        "distanceM": 13.49
+      },
+      "image": {
+        "inFrame": true,
+        "bbox": [
+          1041,
+          -75,
+          1348,
+          576
+        ],
+        "bboxClipped": [
+          1041,
+          0,
+          1348,
+          576
+        ],
+        "centre": [
+          1179,
+          268
+        ],
+        "coveragePct": 12.28,
+        "cutByFrame": true,
+        "region": "right",
+        "depthBand": "midground"
+      },
+      "relations": [
+        {
+          "a": "oijr3ujp",
+          "b": "o9z58ct0",
+          "relation": "behind",
+          "centreDistanceM": 3.97,
+          "gapM": 0.89
+        },
+        {
+          "a": "o99tcp76",
+          "b": "oijr3ujp",
+          "relation": "to the left of",
+          "centreDistanceM": 5.66,
+          "gapM": 1.5
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "id": "o99tcp76",
+      "name": "Building facade",
+      "description": "Brick apartment building, lit shop windows on the ground floor",
+      "shape": "building",
+      "facing": {
+        "label": "facing the camera",
+        "angleDeg": -3
+      },
+      "color": "#8a6a5a",
+      "provenance": "predicted",
+      "measured": false,
+      "world": {
+        "base": [
+          -1,
+          0,
+          -13
+        ],
+        "centre": [
+          -1,
+          4.5,
+          -13
+        ],
+        "sizeM": {
+          "width": 16,
+          "height": 9,
+          "depth": 0.6
+        },
+        "yawDeg": 0,
+        "topM": 9,
+        "footprintM2": 9.6,
+        "volumeM3": 86.4,
+        "footprintCorners": [
+          [
+            -9,
+            -13.3
+          ],
+          [
+            7,
+            -13.3
+          ],
+          [
+            7,
+            -12.7
+          ],
+          [
+            -9,
+            -12.7
+          ]
+        ]
+      },
+      "camera": {
+        "centre": [
+          -0.77,
+          3.48,
+          -15.94
+        ],
+        "depthM": 15.94,
+        "distanceM": 16.33
+      },
+      "image": {
+        "inFrame": true,
+        "bbox": [
+          110,
+          -205,
+          1393,
+          534
+        ],
+        "bboxClipped": [
+          110,
+          0,
+          1393,
+          534
+        ],
+        "centre": [
+          740,
+          178
+        ],
+        "coveragePct": 47.58,
+        "cutByFrame": true,
+        "region": "upper centre",
+        "depthBand": "background"
+      },
+      "relations": [
+        {
+          "a": "o99tcp76",
+          "b": "oijr3ujp",
+          "relation": "to the left of",
+          "centreDistanceM": 5.66,
+          "gapM": 1.5
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "a": "o1j2cv8x",
+      "b": "ogx8cr3a",
+      "relation": "to the right of",
+      "centreDistanceM": 1.87,
+      "gapM": 1.21
+    },
+    {
+      "a": "oplc05l3",
+      "b": "ogx8cr3a",
+      "relation": "behind",
+      "centreDistanceM": 2.01,
+      "gapM": 0.95
+    },
+    {
+      "a": "o9z58ct0",
+      "b": "o1j2cv8x",
+      "relation": "to the right of",
+      "centreDistanceM": 3.75,
+      "gapM": 1.34
+    },
+    {
+      "a": "oijr3ujp",
+      "b": "o9z58ct0",
+      "relation": "behind",
+      "centreDistanceM": 3.97,
+      "gapM": 0.89
+    },
+    {
+      "a": "o99tcp76",
+      "b": "oijr3ujp",
+      "relation": "to the left of",
+      "centreDistanceM": 5.66,
+      "gapM": 1.5
+    }
+  ],
+  "audit": [
+    {
+      "level": "info",
+      "objectId": "oplc05l3",
+      "message": "Street lamp is cut by the frame edge"
+    },
+    {
+      "level": "info",
+      "objectId": "o99tcp76",
+      "message": "Building facade is cut by the frame edge"
+    },
+    {
+      "level": "info",
+      "objectId": "oijr3ujp",
+      "message": "Plane tree is cut by the frame edge"
+    },
+    {
+      "level": "info",
+      "objectId": "o1j2cv8x",
+      "message": "4 of 6 sizes are not measured"
+    }
+  ]
+}

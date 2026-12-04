@@ -124,12 +124,15 @@ Each shape is built in a unit box (x and z from −0.5 to 0.5, y from 0 to 1) wi
 | `kind` | Parts | Has a front |
 |---|---|:-:|
 | `person` | Legs, feet pointing forward, torso, arms, head with an eye band and nose on the face side | ✓ |
+| `seated` | Person sitting: shins and feet at the front, thighs forward, upright torso at the back, forearms reaching forward, head with face. Chosen when a person's description says *seated* or *sitting* | ✓ |
+
+Person, seated person and car are built from the object's real size in metres, so heads stay human-sized and wheels stay round at any W × H × D.
 | `car` | Body, cabin, windscreen and windows, 4 wheels, headlights at the front, red tail lights at the back | ✓ |
 | `chair` · `sofa` · `bench` | Seat, legs, backrest at the back, armrests (sofa) | ✓ |
 | `door` · `wall` · `building` · `shelf` · `screen` · `fireplace` · `box` | Panels, handle, baseboard, window grid and lit shopfronts, shelves, screen face, lit fire opening, front panel | ✓ |
 | `tree` · `xmas` · `lamp` · `table` · `bottle` · `plinth` · `gifts` | Trunk and canopy, stacked cones and star, pole and glowing shade, top and legs, body and neck, column, stacked boxes | no |
 
-**Name guessing**: `christmas tree` → xmas · `armchair, sofa` → sofa · `lamp, lantern` → lamp · `person, pedestrian, santa, man, woman, girl…` → person · `car, sedan, suv, taxi, van` → car · `bench` · `door` · `building, facade` → building · `wall, backdrop` → wall · `shelf, bookcase` · `monitor, screen, tv` → screen · `bottle, vase, perfume` → bottle · `pedestal, plinth, column` → plinth · `fireplace` · `present, gift` → gifts · `table, desk` → table · `chair, stool` → chair · `tree, plant` → tree · anything else → box.
+**Name guessing**: `christmas tree` → xmas · `armchair, sofa` → sofa · `lamp, lantern` → lamp · `person, pedestrian, santa, man, woman, girl…` → person (→ seated if the description says seated or sitting) · `car, sedan, suv, taxi, van` → car · `bench` · `door` · `building, facade` → building · `wall, backdrop` → wall · `shelf, bookcase` · `monitor, screen, tv` → screen · `bottle, vase, perfume` → bottle · `pedestal, plinth, column` → plinth · `fireplace` · `present, gift` → gifts · `table, desk` → table · `chair, stool` → chair · `tree, plant` → tree · anything else → box.
 
 **Facing** is the angle between the object's front and the direction back toward the shot camera, on the floor plan:
 
