@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "kind": "xync.video-reference",
+  "generatedAt": "2026-12-04T02:10:00.000Z",
+  "project": "Christmas Eve living room",
+  "video": { "durationS": 10, "fps": 24, "frames": 240, "aspect": "16:9", "resolution": [1280, 720], "interpolation": "smoothstep between keys", "cuts": 0 },
+  "units": { "length": "m", "angle": "deg", "time": "s" },
+  "conventions": {
+    "world": "right-handed; X right, Y up, Z toward the default camera; object position is the centre of its base",
+    "screenDirections": "left, right, toward and away are measured from the camera at the start of each segment",
+    "yaw": "positive turns the object front toward screen-right"
+  },
+  "cast": [
+    { "index": 1, "id": "tree", "name": "Christmas tree", "description": "Tall decorated tree, warm golden lights", "color": "#32996b", "sizeM": { "width": 2, "height": 4, "depth": 1.6 }, "provenance": "verified", "visible": true },
+    { "index": 2, "id": "santa", "name": "Santa Claus", "description": "Realistic Santa, red velvet costume, white beard", "color": "#c34f51", "sizeM": { "width": 1.3, "height": 1.9, "depth": 0.9 }, "provenance": "predicted", "visible": true },
+    { "index": 3, "id": "fireplace", "name": "Fireplace", "description": "Traditional stone fireplace, burning wood", "color": "#a98b69", "sizeM": { "width": 2.6, "height": 2.8, "depth": 0.8 }, "provenance": "derived", "visible": true },
+    { "index": 4, "id": "presents", "name": "Presents", "description": "Luxury wrapped Christmas gifts", "color": "#b49b43", "sizeM": { "width": 1.8, "height": 0.7, "depth": 1.2 }, "provenance": "unknown", "visible": true },
+    { "index": 5, "id": "armchair", "name": "Armchair", "description": "Dark green velvet armchair", "color": "#6584b5", "sizeM": { "width": 1.7, "height": 1.6, "depth": 1.5 }, "provenance": "verified", "visible": true }
+  ],
+  "keyframes": [
+    {
+      "key": 1, "t": 0, "frame": 0,
+      "camera": { "position": [0.4, 2.1, 4.6], "aimPoint": [-0.6, 1.1, -4], "lensMm": 35, "eyeHeightM": 2.1, "headingDeg": -7, "tiltDeg": -7, "distanceToAimM": 8.72 },
+      "objects": [
+        { "id": "tree", "name": "Christmas tree", "position": [-3, 0, -5], "sizeM": { "width": 2, "height": 4, "depth": 1.6 }, "yawDeg": 0, "visible": true },
+        { "id": "santa", "name": "Santa Claus", "position": [0, 0, -3], "sizeM": { "width": 1.3, "height": 1.9, "depth": 0.9 }, "yawDeg": 0, "visible": true },
+        { "id": "fireplace", "name": "Fireplace", "position": [-5, 0, -7], "sizeM": { "width": 2.6, "height": 2.8, "depth": 0.8 }, "yawDeg": 0, "visible": true },
+        { "id": "presents", "name": "Presents", "position": [-1.6, 0, -1.8], "sizeM": { "width": 1.8, "height": 0.7, "depth": 1.2 }, "yawDeg": 0, "visible": true },
+        { "id": "armchair", "name": "Armchair", "position": [3, 0, -2.6], "sizeM": { "width": 1.7, "height": 1.6, "depth": 1.5 }, "yawDeg": -15, "visible": true }
+      ]
+    },
+    {
+      "key": 2, "t": 4, "frame": 96,
+      "camera": { "position": [0.2, 1.85, 2.4], "aimPoint": [-0.6, 1.2, -3.5], "lensMm": 35, "eyeHeightM": 1.85, "headingDeg": -8, "tiltDeg": -6, "distanceToAimM": 5.99 },
+      "objects": [
+        { "id": "tree", "name": "Christmas tree", "position": [-3, 0, -5], "sizeM": { "width": 2, "height": 4, "depth": 1.6 }, "yawDeg": 0, "visible": true },
+        { "id": "santa", "name": "Santa Claus", "position": [-0.3, 0, -2.8], "sizeM": { "width": 1.3, "height": 1.9, "depth": 0.9 }, "yawDeg": -35, "visible": true },
+        { "id": "fireplace", "name": "Fireplace", "position": [-5, 0, -7], "sizeM": { "width": 2.6, "height": 2.8, "depth": 0.8 }, "yawDeg": 0, "visible": true },
+        { "id": "presents", "name": "Presents", "position": [-1.6, 0, -1.8], "sizeM": { "width": 1.8, "height": 0.7, "depth": 1.2 }, "yawDeg": 0, "visible": true },
+        { "id": "armchair", "name": "Armchair", "position": [3, 0, -2.6], "sizeM": { "width": 1.7, "height": 1.6, "depth": 1.5 }, "yawDeg": -15, "visible": true }
+      ]
+    },
+    {
+      "key": 3, "t": 8, "frame": 192,
+      "camera": { "position": [0.1, 1.7, 0.6], "aimPoint": [-0.2, 1.45, -3], "lensMm": 35, "eyeHeightM": 1.7, "headingDeg": -5, "tiltDeg": -4, "distanceToAimM": 3.62 },
+      "objects": [
+        { "id": "tree", "name": "Christmas tree", "position": [-3, 0, -5], "sizeM": { "width": 2, "height": 4, "depth": 1.6 }, "yawDeg": 0, "visible": true },
+        { "id": "santa", "name": "Santa Claus", "position": [-0.3, 0, -2.8], "sizeM": { "width": 1.3, "height": 1.9, "depth": 0.9 }, "yawDeg": -15, "visible": true },
+        { "id": "fireplace", "name": "Fireplace", "position": [-5, 0, -7], "sizeM": { "width": 2.6, "height": 2.8, "depth": 0.8 }, "yawDeg": 0, "visible": true },
+        { "id": "presents", "name": "Presents", "position": [-1.6, 0, -1.8], "sizeM": { "width": 1.8, "height": 0.7, "depth": 1.2 }, "yawDeg": 0, "visible": true },
+        { "id": "armchair", "name": "Armchair", "position": [3, 0, -2.6], "sizeM": { "width": 1.7, "height": 1.6, "depth": 1.5 }, "yawDeg": -15, "visible": true }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": 0, "to": 4, "durationS": 4, "frames": [0, 96], "easing": "smoothstep",
+      "camera": { "dollyM": 2.21, "truckM": 0.06, "pedestalM": -0.25, "panDeg": -1, "tiltDeg": 0, "description": "dolly in 2.21 m, truck right 0.06 m, lower 0.25 m, pan left 1°" },
+      "objects": [
+        { "id": "santa", "name": "Santa Claus", "rightM": -0.32, "towardCameraM": 0.16, "riseM": 0, "turnDeg": -35, "description": "moves 0.36 m screen-left and toward the camera, turns 35° toward screen-left" }
+      ],
+      "description": "Camera: dolly in 2.21 m, truck right 0.06 m, lower 0.25 m, pan left 1°. Santa Claus moves 0.36 m screen-left and toward the camera, turns 35° toward screen-left."
+    },
+    {
+      "from": 4, "to": 8, "durationS": 4, "frames": [96, 192], "easing": "smoothstep",
+      "camera": { "dollyM": 1.8, "truckM": 0.14, "pedestalM": -0.15, "panDeg": 3, "tiltDeg": 2, "description": "dolly in 1.8 m, truck right 0.14 m, lower 0.15 m, pan right 3°, tilt up 2°" },
+      "objects": [
+        { "id": "santa", "name": "Santa Claus", "rightM": 0, "towardCameraM": 0, "riseM": 0, "turnDeg": 20, "description": "turns 20° toward screen-right" }
+      ],
+      "description": "Camera: dolly in 1.8 m, truck right 0.14 m, lower 0.15 m, pan right 3°, tilt up 2°. Santa Claus turns 20° toward screen-right."
+    },
+    {
+      "from": 8, "to": 10, "frames": [192, 240],
+      "camera": { "description": "hold on key 3" },
+      "objects": [],
+      "description": "Hold the final frame."
+    }
+  ],
+  "references": {
+    "storyboard": "christmas-eve-living-room-storyboard (one board per key)",
+    "firstFrame": "christmas-eve-living-room-board.png at key 1"
+  },
+  "prompt": {
+    "scene": "A cosy living room on Christmas Eve, a stone fireplace burning, snow falling outside the window.",
+    "style": "Photorealistic, cinematic, warm practical lighting, soft shadows, 35 mm film look.",
+    "avoid": "text, labels, watermarks, boxes, grid lines, extra people, distorted proportions.",
+    "full": "Create a 10 second video, 16:9, 24 fps. Photorealistic, cinematic, warm practical lighting, soft shadows, 35 mm film look.\nScene: A cosy living room on Christmas Eve, a stone fireplace burning, snow falling outside the window.\n\nThe first frame matches the attached reference board for key 1. Replace every numbered proxy box with the object described and keep sizes, positions and the room layout consistent for the whole clip. Do not render boxes, numbers, labels or grid.\n\nCamera: 35 mm lens, starts at eye height 2.1 m, 8.72 m from the point of interest.\n\nCast:\n1. Christmas tree: Tall decorated tree, warm golden lights (2 × 4 × 1.6 m).\n2. Santa Claus: Realistic Santa, red velvet costume, white beard (1.3 × 1.9 × 0.9 m).\n3. Fireplace: Traditional stone fireplace, burning wood (2.6 × 2.8 × 0.8 m).\n4. Presents: Luxury wrapped Christmas gifts (1.8 × 0.7 × 1.2 m).\n5. Armchair: Dark green velvet armchair (1.7 × 1.6 × 1.5 m).\n\nTiming:\n0.00–4.00 s: Camera: dolly in 2.21 m, truck right 0.06 m, lower 0.25 m, pan left 1°. Santa Claus moves 0.36 m screen-left and toward the camera, turns 35° toward screen-left.\n4.00–8.00 s: Camera: dolly in 1.8 m, truck right 0.14 m, lower 0.15 m, pan right 3°, tilt up 2°. Santa Claus turns 20° toward screen-right.\n8.00–10.00 s: Hold the final frame.\n\nMotion is smooth with gentle ease-in and ease-out. No cuts.\nAvoid: text, labels, watermarks, boxes, grid lines, extra people, distorted proportions."
+  }
+}
